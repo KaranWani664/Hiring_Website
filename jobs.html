@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobs – CareerVista</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">Career<span>Vista</span></a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html" class="active">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button id="profileBtn" class="btn-outline small">
+        <span class="profile-avatar-small"></span>
+        <span id="profileBtnLabel">Login / Sign Up</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <h1>Browse jobs across India</h1>
+      <p>Filter by role, company, skills and location. Explore sample job data in a modern interface.</p>
+    </section>
+
+    <section class="section sticky-filters">
+      <form class="search-bar" id="jobsSearchForm">
+        <div class="input-group">
+          <label for="jobsKeyword">Role, Company, Skills</label>
+          <input type="text" id="jobsKeyword" placeholder="e.g. React Developer, Infosys, Java" />
+        </div>
+        <div class="input-group">
+          <label for="jobsLocation">Location</label>
+          <select id="jobsLocation">
+            <option value="">Pan India</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Pune">Pune</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+      <p class="form-hint" id="jobsResultsMeta"></p>
+    </section>
+
+    <section class="section" id="jobsListSection">
+      <div class="jobs-grid" id="jobsGrid">
+        <!-- Jobs are static in HTML and also read by JS for filtering -->
+        <article
+          class="job-card"
+          data-job-id="JOB-101"
+          data-role="Frontend Developer"
+          data-company="TechNova Labs"
+          data-skills="JavaScript,React,HTML,CSS"
+          data-location="Bengaluru"
+        >
+          <div class="job-header">
+            <h2>Frontend Developer</h2>
+            <span class="job-location">Bengaluru · Hybrid</span>
+          </div>
+          <p class="job-company">TechNova Labs</p>
+          <p class="job-meta">3–5 years · ₹12–18 LPA</p>
+          <p class="job-skills">React · TypeScript · UI fundamentals</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a Frontend Developer at TechNova Labs, you will build performant, accessible web interfaces for our
+              SaaS products used by thousands of customers across India.
+            </p>
+            <ul>
+              <li>Implement responsive React components with a strong focus on UI/UX.</li>
+              <li>Collaborate with designers and backend engineers to ship features.</li>
+              <li>Improve performance, accessibility, and code quality across the frontend.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> JavaScript, React, modern CSS, Git.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-102"
+          data-role="Backend Engineer"
+          data-company="FinEdge Bank"
+          data-skills="Java,Spring,Microservices,SQL"
+          data-location="Mumbai"
+        >
+          <div class="job-header">
+            <h2>Backend Engineer</h2>
+            <span class="job-location">Mumbai · On-site</span>
+          </div>
+          <p class="job-company">FinEdge Bank</p>
+          <p class="job-meta">4–7 years · ₹18–24 LPA</p>
+          <p class="job-skills">Java · Spring Boot · Microservices · SQL</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              Join FinEdge Bank as a Backend Engineer to design and build secure, scalable banking services on top of a
+              microservices architecture.
+            </p>
+            <ul>
+              <li>Design RESTful APIs and microservices using Java and Spring Boot.</li>
+              <li>Work closely with product and security teams to ship compliant features.</li>
+              <li>Optimize SQL queries and tune application performance.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Core Java, Spring Boot, SQL, microservices.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-103"
+          data-role="Data Analyst"
+          data-company="Insight Analytics"
+          data-skills="SQL,Excel,PowerBI,Python"
+          data-location="Delhi NCR"
+        >
+          <div class="job-header">
+            <h2>Data Analyst</h2>
+            <span class="job-location">Delhi NCR · Hybrid</span>
+          </div>
+          <p class="job-company">Insight Analytics</p>
+          <p class="job-meta">1–3 years · ₹6–10 LPA</p>
+          <p class="job-skills">SQL · Power BI · Excel · Python</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a Data Analyst, you will turn raw data into insights and dashboards that guide business decisions for
+              clients across industries.
+            </p>
+            <ul>
+              <li>Build and maintain dashboards in Power BI and Excel.</li>
+              <li>Write complex SQL queries to extract and transform data.</li>
+              <li>Partner with stakeholders to answer key business questions.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> SQL, Excel, BI tools, basic Python.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-104"
+          data-role="Full Stack Developer"
+          data-company="CloudCore Solutions"
+          data-skills="Node.js,React,AWS,MongoDB"
+          data-location="Pune"
+        >
+          <div class="job-header">
+            <h2>Full Stack Developer</h2>
+            <span class="job-location">Pune · Remote-friendly</span>
+          </div>
+          <p class="job-company">CloudCore Solutions</p>
+          <p class="job-meta">2–4 years · ₹10–16 LPA</p>
+          <p class="job-skills">Node.js · React · MongoDB · AWS</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              Work as a Full Stack Developer building cloud-native applications for global customers using the MERN
+              stack.
+            </p>
+            <ul>
+              <li>Develop REST APIs in Node.js and Express.</li>
+              <li>Create responsive React frontends that integrate with backend services.</li>
+              <li>Deploy and monitor services on AWS with a focus on scalability.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Node.js, React, MongoDB, AWS basics.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-105"
+          data-role="UI/UX Designer"
+          data-company="PixelCraft Studio"
+          data-skills="Figma,UX,UI,Prototyping"
+          data-location="Hyderabad"
+        >
+          <div class="job-header">
+            <h2>UI/UX Designer</h2>
+            <span class="job-location">Hyderabad · On-site</span>
+          </div>
+          <p class="job-company">PixelCraft Studio</p>
+          <p class="job-meta">2–5 years · ₹8–14 LPA</p>
+          <p class="job-skills">Figma · Interaction design · User research</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a UI/UX Designer, you will craft clean, intuitive experiences for mobile and web products in a
+              fast-paced studio environment.
+            </p>
+            <ul>
+              <li>Create user flows, wireframes, and high-fidelity mockups in Figma.</li>
+              <li>Collaborate with product managers and engineers to ship polished designs.</li>
+              <li>Conduct quick usability tests and iterate based on feedback.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Figma, UX fundamentals, strong visual design.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-106"
+          data-role="DevOps Engineer"
+          data-company="ScaleOps Systems"
+          data-skills="AWS,Docker,Kubernetes,CI/CD"
+          data-location="Chennai"
+        >
+          <div class="job-header">
+            <h2>DevOps Engineer</h2>
+            <span class="job-location">Chennai · Hybrid</span>
+          </div>
+          <p class="job-company">ScaleOps Systems</p>
+          <p class="job-meta">3–6 years · ₹14–22 LPA</p>
+          <p class="job-skills">AWS · Docker · Kubernetes · CI/CD</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a DevOps Engineer, you will build and maintain CI/CD pipelines and cloud infrastructure powering
+              enterprise applications.
+            </p>
+            <ul>
+              <li>Automate deployments using Docker, Kubernetes, and CI tools.</li>
+              <li>Monitor and improve system reliability and scalability.</li>
+              <li>Work with developers to debug production issues.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Linux, Docker, Kubernetes, AWS or similar cloud.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-107"
+          data-role="Mobile App Developer"
+          data-company="AppWorks India"
+          data-skills="Kotlin,Swift,React Native,REST"
+          data-location="Bengaluru"
+        >
+          <div class="job-header">
+            <h2>Mobile App Developer</h2>
+            <span class="job-location">Bengaluru · Hybrid</span>
+          </div>
+          <p class="job-company">AppWorks India</p>
+          <p class="job-meta">2–4 years · ₹9–14 LPA</p>
+          <p class="job-skills">Kotlin · Swift · React Native · REST APIs</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a Mobile App Developer, you will build and maintain Android and iOS apps for consumer-facing products
+              with millions of installs.
+            </p>
+            <ul>
+              <li>Develop native or cross-platform mobile features in Kotlin, Swift, or React Native.</li>
+              <li>Integrate apps with REST APIs and handle offline and error states gracefully.</li>
+              <li>Collaborate with designers to deliver smooth, delightful mobile experiences.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Android or iOS development, REST APIs, debugging.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-108"
+          data-role="Product Manager"
+          data-company="NorthStar Products"
+          data-skills="Product Management,Roadmapping,Analytics,User Research"
+          data-location="Delhi NCR"
+        >
+          <div class="job-header">
+            <h2>Product Manager</h2>
+            <span class="job-location">Delhi NCR · Hybrid</span>
+          </div>
+          <p class="job-company">NorthStar Products</p>
+          <p class="job-meta">4–8 years · ₹22–32 LPA</p>
+          <p class="job-skills">Roadmaps · Analytics · User research · Stakeholder management</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              Join as a Product Manager to own a key product area end-to-end, from discovery to delivery, for a fast
+              growing SaaS product.
+            </p>
+            <ul>
+              <li>Define product vision, roadmaps, and success metrics.</li>
+              <li>Work with design and engineering to ship high-impact features.</li>
+              <li>Use data and user research to prioritize and iterate.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Product thinking, communication, analytics, stakeholder management.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-109"
+          data-role="Cloud Architect"
+          data-company="SkyLayer Technologies"
+          data-skills="AWS,Azure,Architecture,Security"
+          data-location="Mumbai"
+        >
+          <div class="job-header">
+            <h2>Cloud Architect</h2>
+            <span class="job-location">Mumbai · On-site</span>
+          </div>
+          <p class="job-company">SkyLayer Technologies</p>
+          <p class="job-meta">7–10 years · ₹30–40 LPA</p>
+          <p class="job-skills">AWS · Azure · Cloud security · Solution architecture</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a Cloud Architect, you will design secure, scalable cloud solutions for enterprise clients across
+              banking, retail, and logistics.
+            </p>
+            <ul>
+              <li>Design cloud architectures on AWS and/or Azure.</li>
+              <li>Review solutions for security, reliability, and cost efficiency.</li>
+              <li>Guide engineering teams through implementation and migration.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> AWS or Azure architecture, security best practices, stakeholder communication.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-110"
+          data-role="Business Analyst"
+          data-company="InsightEdge Consulting"
+          data-skills="Requirement Gathering,SQL,Excel,Stakeholder Management"
+          data-location="Pune"
+        >
+          <div class="job-header">
+            <h2>Business Analyst</h2>
+            <span class="job-location">Pune · On-site</span>
+          </div>
+          <p class="job-company">InsightEdge Consulting</p>
+          <p class="job-meta">2–5 years · ₹7–12 LPA</p>
+          <p class="job-skills">Requirements · SQL · Advanced Excel · Client communication</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a Business Analyst, you will sit between clients and engineering teams to translate business needs into
+              clear requirements.
+            </p>
+            <ul>
+              <li>Gather and document functional and non-functional requirements.</li>
+              <li>Analyze data using SQL and Excel to support recommendations.</li>
+              <li>Support UAT and ensure solutions meet business goals.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Requirements gathering, SQL, communication, documentation.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-111"
+          data-role="QA Automation Engineer"
+          data-company="QualityFirst Labs"
+          data-skills="Selenium,Cypress,Automation,API Testing"
+          data-location="Hyderabad"
+        >
+          <div class="job-header">
+            <h2>QA Automation Engineer</h2>
+            <span class="job-location">Hyderabad · Hybrid</span>
+          </div>
+          <p class="job-company">QualityFirst Labs</p>
+          <p class="job-meta">3–6 years · ₹9–15 LPA</p>
+          <p class="job-skills">Selenium · Cypress · API testing · CI tools</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As a QA Automation Engineer, you will build and maintain automated test suites to ensure high product
+              quality and fast releases.
+            </p>
+            <ul>
+              <li>Write UI and API automation tests using Selenium or Cypress.</li>
+              <li>Integrate test suites into CI pipelines.</li>
+              <li>Work closely with developers to debug issues and improve test coverage.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Automation tools, scripting, understanding of SDLC.</p>
+          </div>
+        </article>
+
+        <article
+          class="job-card"
+          data-job-id="JOB-112"
+          data-role="HR Recruiter"
+          data-company="PeopleBridge Services"
+          data-skills="Recruitment,Sourcing,Communication,ATS"
+          data-location="Chennai"
+        >
+          <div class="job-header">
+            <h2>HR Recruiter</h2>
+            <span class="job-location">Chennai · On-site</span>
+          </div>
+          <p class="job-company">PeopleBridge Services</p>
+          <p class="job-meta">1–3 years · ₹3–6 LPA</p>
+          <p class="job-skills">IT & non-IT hiring · Sourcing · Interview coordination</p>
+          <div class="job-actions">
+            <button class="btn-secondary apply-btn">Apply</button>
+            <button class="btn-text view-details-btn">View details</button>
+          </div>
+          <div class="job-jd" style="display:none;">
+            <p>
+              As an HR Recruiter, you will manage end-to-end hiring for a mix of IT and non-IT roles across India.
+            </p>
+            <ul>
+              <li>Source candidates via job portals, social media, and referrals.</li>
+              <li>Screen resumes, schedule interviews, and coordinate with hiring managers.</li>
+              <li>Maintain candidate experience and pipelines using ATS tools.</li>
+            </ul>
+            <p><strong>Must-have skills:</strong> Sourcing, communication, stakeholder management.</p>
+          </div>
+        </article>
+      </div>
+      <p class="form-hint" id="jobsEmptyState" style="display:none;">No jobs match your filters yet. Try changing the keyword or location.</p>
+    </section>
+
+    <section class="section section-feedback">
+      <div class="section-header">
+        <h2>Feedback on job search</h2>
+        <p>After you apply to any job, share how smooth the experience felt.</p>
+      </div>
+      <form class="feedback-form" data-feedback-location="jobs-page">
+        <div class="input-group full">
+          <label for="jobsFeedbackText">Feedback</label>
+          <textarea id="jobsFeedbackText" rows="3" placeholder="Tell us what you liked or want improved on the jobs page."></textarea>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="jobsFeedbackRating">Rating</label>
+            <select id="jobsFeedbackRating">
+              <option value="">Select rating</option>
+              <option value="5">★★★★★ – Loved it</option>
+              <option value="4">★★★★☆ – Very good</option>
+              <option value="3">★★★☆☆ – Okay</option>
+              <option value="2">★★☆☆☆ – Needs work</option>
+              <option value="1">★☆☆☆☆ – Not great</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Submit feedback</button>
+        </div>
+        <p class="form-hint" id="jobsFeedbackStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Career<span>Vista</span></div>
+        <p class="footer-text">Browse curated sample jobs from across India for this demo experience.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© <span id="currentYear"></span> CareerVista. For learning & demo purposes.</small>
+    </div>
+  </footer>
+
+  <!-- Shared Modals (auth & apply feedback) -->
+  <div class="modal-backdrop" id="authModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button class="modal-close" id="authModalClose" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-auth-tab="login">Login</button>
+          <button class="modal-tab" data-auth-tab="signup">Sign Up</button>
+          <button class="modal-tab" data-auth-tab="profile" id="profileTab" style="display:none;">Profile</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="auth-panel" id="loginPanel">
+          <h2 id="authModalTitle">Login as Admin</h2>
+          <p class="modal-subtitle">Use the fixed credentials to experience the logged-in flow.</p>
+          <form id="loginForm">
+            <div class="input-group full">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="admin@gmail.com" required />
+            </div>
+            <div class="input-group full">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="admin" required />
+            </div>
+            <p class="form-hint">Demo credentials – <strong>Email:</strong> admin@gmail.com, <strong>Password:</strong> admin</p>
+            <button type="submit" class="btn-primary full-width">Login</button>
+            <p class="form-hint error" id="loginError"></p>
+          </form>
+        </div>
+
+        <div class="auth-panel hidden" id="signupPanel">
+          <h2>Sign Up (demo)</h2>
+          <p class="modal-subtitle">This is a visual demo; login is fixed to the admin credentials.</p>
+          <form id="signupForm">
+            <div class="input-group full">
+              <label for="signupName">Full name</label>
+              <input type="text" id="signupName" placeholder="Your name" />
+            </div>
+            <div class="input-group full">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" placeholder="you@example.com" />
+            </div>
+            <div class="input-group full">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" placeholder="Create a password" />
+            </div>
+            <button type="submit" class="btn-secondary full-width">Create account (UI only)</button>
+            <p class="form-hint" id="signupStatus"></p>
+          </form>
+        </div>
+
+        <div class="auth-panel hidden" id="profilePanel">
+          <h2>Your Profile</h2>
+          <div class="profile-card">
+            <img
+              src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400"
+              alt="Admin profile"
+              class="profile-avatar-large"
+            />
+            <div>
+              <p class="profile-name">Admin User</p>
+              <p class="profile-email">admin@gmail.com</p>
+              <p class="profile-tag">Super Admin · Demo account</p>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <p><strong>Preferred locations:</strong> Bengaluru, Pune, Remote</p>
+            <p><strong>Skills:</strong> JavaScript, React, Node.js, UI/UX</p>
+          </div>
+          <button id="logoutBtn" class="btn-outline full-width">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="applyFeedbackBackdrop" aria-hidden="true">
+    <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="applyFeedbackTitle">
+      <button class="modal-close" id="applyFeedbackClose" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h2 id="applyFeedbackTitle">Application submitted</h2>
+        <p class="modal-subtitle">Thank you for applying. How was your experience?</p>
+        <form id="applyFeedbackForm">
+          <input type="hidden" id="appliedJobId" />
+          <p id="appliedJobLabel" class="form-hint"></p>
+          <div class="input-group full">
+            <label for="applyFeedbackText">Feedback</label>
+            <textarea id="applyFeedbackText" rows="3" placeholder="Share your thoughts about the application flow."></textarea>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="applyFeedbackRating">Rating</label>
+              <select id="applyFeedbackRating">
+                <option value="">Select rating</option>
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="1">★☆☆☆☆</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+          </div>
+          <p class="form-hint" id="applyFeedbackStatus"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Job details popup -->
+  <div class="modal-backdrop" id="jobDetailsBackdrop" aria-hidden="true">
+    <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="jobDetailsTitle">
+      <button class="modal-close" id="jobDetailsClose" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h2 id="jobDetailsTitle">Job title</h2>
+        <p class="modal-subtitle" id="jobDetailsCompany">Company · Location</p>
+        <div id="jobDetailsBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

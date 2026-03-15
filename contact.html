@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – CareerVista</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">Career<span>Vista</span></a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button id="profileBtn" class="btn-outline small">
+        <span class="profile-avatar-small"></span>
+        <span id="profileBtnLabel">Login / Sign Up</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <h1>Contact us</h1>
+      <p>Questions, suggestions, or bug reports? Drop a message using the form below.</p>
+    </section>
+
+    <section class="section contact-section">
+      <div class="split">
+        <div>
+          <h2>Send a message</h2>
+          <p>All contact messages are stored in your browser only (for demo purposes) and do not leave your device.</p>
+          <form id="contactForm" class="contact-form">
+            <div class="input-group full">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" placeholder="Your name" required />
+            </div>
+            <div class="input-group full">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="input-group full">
+              <label for="contactTopic">Topic</label>
+              <select id="contactTopic" required>
+                <option value="">Select a topic</option>
+                <option value="bug">Bug report</option>
+                <option value="feature">Feature suggestion</option>
+                <option value="feedback">General feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="input-group full">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" placeholder="How can we help?" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">Send message</button>
+            <p class="form-hint" id="contactStatus"></p>
+          </form>
+        </div>
+        <div class="contact-card">
+          <h3>Demo contact details</h3>
+          <p>This is a front-end only experience – no real emails are sent.</p>
+          <ul>
+            <li><strong>Email:</strong> support@careervista.demo</li>
+            <li><strong>Location:</strong> Pan India (remote-friendly)</li>
+            <li><strong>Response time:</strong> Within 1–2 demo business days</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-feedback">
+      <div class="section-header">
+        <h2>Feedback on this contact page</h2>
+        <p>Is the form easy to use? Let us know.</p>
+      </div>
+      <form class="feedback-form" data-feedback-location="contact-page">
+        <div class="input-group full">
+          <label for="contactFeedbackText">Feedback</label>
+          <textarea id="contactFeedbackText" rows="3" placeholder="Share your thoughts on this page."></textarea>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="contactFeedbackRating">Rating</label>
+            <select id="contactFeedbackRating">
+              <option value="">Select rating</option>
+              <option value="5">★★★★★ – Very smooth</option>
+              <option value="4">★★★★☆ – Smooth</option>
+              <option value="3">★★★☆☆ – Okay</option>
+              <option value="2">★★☆☆☆ – Needs work</option>
+              <option value="1">★☆☆☆☆ – Difficult</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Submit feedback</button>
+        </div>
+        <p class="form-hint" id="contactFeedbackStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Career<span>Vista</span></div>
+        <p class="footer-text">Reach out with your ideas for improving this sample job portal experience.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="jobs.html">Browse jobs</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© <span id="currentYear"></span> CareerVista. For learning & demo purposes.</small>
+    </div>
+  </footer>
+
+  <!-- Shared Modals -->
+  <div class="modal-backdrop" id="authModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button class="modal-close" id="authModalClose" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-auth-tab="login">Login</button>
+          <button class="modal-tab" data-auth-tab="signup">Sign Up</button>
+          <button class="modal-tab" data-auth-tab="profile" id="profileTab" style="display:none;">Profile</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="auth-panel" id="loginPanel">
+          <h2 id="authModalTitle">Login as Admin</h2>
+          <p class="modal-subtitle">Use the fixed credentials to experience the logged-in flow.</p>
+          <form id="loginForm">
+            <div class="input-group full">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="admin@gmail.com" required />
+            </div>
+            <div class="input-group full">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="admin" required />
+            </div>
+            <p class="form-hint">Demo credentials – <strong>Email:</strong> admin@gmail.com, <strong>Password:</strong> admin</p>
+            <button type="submit" class="btn-primary full-width">Login</button>
+            <p class="form-hint error" id="loginError"></p>
+          </form>
+        </div>
+
+        <div class="auth-panel hidden" id="signupPanel">
+          <h2>Sign Up (demo)</h2>
+          <p class="modal-subtitle">This is a visual demo; login is fixed to the admin credentials.</p>
+          <form id="signupForm">
+            <div class="input-group full">
+              <label for="signupName">Full name</label>
+              <input type="text" id="signupName" placeholder="Your name" />
+            </div>
+            <div class="input-group full">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" placeholder="you@example.com" />
+            </div>
+            <div class="input-group full">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" placeholder="Create a password" />
+            </div>
+            <button type="submit" class="btn-secondary full-width">Create account (UI only)</button>
+            <p class="form-hint" id="signupStatus"></p>
+          </form>
+        </div>
+
+        <div class="auth-panel hidden" id="profilePanel">
+          <h2>Your Profile</h2>
+          <div class="profile-card">
+            <img
+              src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400"
+              alt="Admin profile"
+              class="profile-avatar-large"
+            />
+            <div>
+              <p class="profile-name">Admin User</p>
+              <p class="profile-email">admin@gmail.com</p>
+              <p class="profile-tag">Super Admin · Demo account</p>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <p><strong>Preferred locations:</strong> Bengaluru, Pune, Remote</p>
+            <p><strong>Skills:</strong> JavaScript, React, Node.js, UI/UX</p>
+          </div>
+          <button id="logoutBtn" class="btn-outline full-width">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="applyFeedbackBackdrop" aria-hidden="true">
+    <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="applyFeedbackTitle">
+      <button class="modal-close" id="applyFeedbackClose" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h2 id="applyFeedbackTitle">Application submitted</h2>
+        <p class="modal-subtitle">Thank you for applying. How was your experience?</p>
+        <form id="applyFeedbackForm">
+          <input type="hidden" id="appliedJobId" />
+          <p id="appliedJobLabel" class="form-hint"></p>
+          <div class="input-group full">
+            <label for="applyFeedbackText">Feedback</label>
+            <textarea id="applyFeedbackText" rows="3" placeholder="Share your thoughts about the application flow."></textarea>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="applyFeedbackRating">Rating</label>
+              <select id="applyFeedbackRating">
+                <option value="">Select rating</option>
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="1">★☆☆☆☆</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+          </div>
+          <p class="form-hint" id="applyFeedbackStatus"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerVista – Find Jobs Across India</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">Career<span>Vista</span></a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button id="profileBtn" class="btn-outline small">
+        <span class="profile-avatar-small"></span>
+        <span id="profileBtnLabel">Login / Sign Up</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <h1>Find your next dream job across <span>India</span>.</h1>
+        <p class="hero-subtitle">
+          Discover curated roles from top companies, tailored by location, skills, and domain.
+        </p>
+        <form class="search-bar" id="homeSearchForm">
+          <div class="input-group">
+            <label for="searchKeyword">Role, Company, Skills</label>
+            <input type="text" id="searchKeyword" placeholder="e.g. Frontend Developer, TCS, React" />
+          </div>
+          <div class="input-group">
+            <label for="searchLocation">Location</label>
+            <select id="searchLocation">
+              <option value="">Pan India</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Pune">Pune</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Search Jobs</button>
+        </form>
+        <div class="hero-meta">
+          <span>Trusted by job seekers across India</span>
+          <span class="dot"></span>
+          <span>Curated tech, product & business roles</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <h3>Featured Role</h3>
+          <p class="hero-card-title">Senior Frontend Engineer</p>
+          <p class="hero-card-company">FinTech Corp · Bengaluru</p>
+          <p class="hero-card-meta">React · TypeScript · UI/UX</p>
+          <button class="btn-secondary" onclick="window.location.href='jobs.html'">View all jobs</button>
+        </div>
+        <div class="hero-badges">
+          <span>🌐 Pan India</span>
+          <span>⚡ Fast applications</span>
+          <span>✅ Human-curated listings</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="highlights">
+      <div class="section-header">
+        <h2>Trending locations</h2>
+        <p>Popular job hubs across India right now.</p>
+      </div>
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>Bengaluru</h3>
+          <p>India's startup capital with top tech roles in unicorns and product companies.</p>
+        </article>
+        <article class="info-card">
+          <h3>Mumbai</h3>
+          <p>Finance, media, and enterprise IT jobs across leading brands.</p>
+        </article>
+        <article class="info-card">
+          <h3>Delhi NCR</h3>
+          <p>Consulting, analytics, and technology roles in large organizations.</p>
+        </article>
+        <article class="info-card">
+          <h3>Remote (Pan India)</h3>
+          <p>Work from anywhere with remote-friendly companies hiring across India.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how-it-works">
+      <div class="section-header">
+        <h2>How CareerVista works</h2>
+        <p>A simple three-step journey to your next opportunity.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-number">1</span>
+          <h3>Create your profile</h3>
+          <p>Use the profile button to log in as admin and experience the full flow.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <h3>Search smart</h3>
+          <p>Filter by role, company, skills and location to see relevant jobs only.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <h3>Apply & share feedback</h3>
+          <p>Apply to a job and leave feedback so we can keep improving. Feedback is stored in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mini-about">
+      <div class="section-header">
+        <h2>Why CareerVista?</h2>
+        <p>Built with a modern, distraction-free experience so you focus on what matters.</p>
+      </div>
+      <div class="split">
+        <div>
+          <ul class="feature-list">
+            <li>Clean, minimal UI with focus on jobs and actions.</li>
+            <li>Pan-India coverage for metro and emerging cities.</li>
+            <li>Fast search by role, company, and skills.</li>
+            <li>Feedback-driven improvements stored in your browser.</li>
+          </ul>
+          <a href="about.html" class="text-link">Learn more on the About page →</a>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number">100+</p>
+          <p class="stat-label">curated sample jobs to explore</p>
+          <p class="stat-note">Demo dataset for learning & prototyping flows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-feedback" id="pageFeedback">
+      <div class="section-header">
+        <h2>Your feedback on this page</h2>
+        <p>Tell us how this landing page experience feels. Feedback is stored locally in your browser.</p>
+      </div>
+      <form class="feedback-form" data-feedback-location="home-page">
+        <div class="input-group full">
+          <label for="homeFeedbackText">Feedback</label>
+          <textarea id="homeFeedbackText" rows="3" placeholder="What worked well? What can we improve?"></textarea>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="homeFeedbackRating">Overall rating</label>
+            <select id="homeFeedbackRating">
+              <option value="">Select rating</option>
+              <option value="5">★★★★★ – Loved it</option>
+              <option value="4">★★★★☆ – Very good</option>
+              <option value="3">★★★☆☆ – Okay</option>
+              <option value="2">★★☆☆☆ – Needs work</option>
+              <option value="1">★☆☆☆☆ – Not great</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Submit feedback</button>
+        </div>
+        <p class="form-hint" id="homeFeedbackStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Career<span>Vista</span></div>
+        <p class="footer-text">A modern demo platform to explore job search UX patterns.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="jobs.html">Browse jobs</a>
+        <a href="contact.html">Contact us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© <span id="currentYear"></span> CareerVista. For learning & demo purposes.</small>
+    </div>
+  </footer>
+
+  <!-- Auth & Profile Modal -->
+  <div class="modal-backdrop" id="authModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button class="modal-close" id="authModalClose" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-auth-tab="login">Login</button>
+          <button class="modal-tab" data-auth-tab="signup">Sign Up</button>
+          <button class="modal-tab" data-auth-tab="profile" id="profileTab" style="display:none;">Profile</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="auth-panel" id="loginPanel">
+          <h2 id="authModalTitle">Login as Admin</h2>
+          <p class="modal-subtitle">Use the fixed credentials to experience the logged-in flow.</p>
+          <form id="loginForm">
+            <div class="input-group full">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="admin@gmail.com" required />
+            </div>
+            <div class="input-group full">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="admin" required />
+            </div>
+            <p class="form-hint">Demo credentials – <strong>Email:</strong> admin@gmail.com, <strong>Password:</strong> admin</p>
+            <button type="submit" class="btn-primary full-width">Login</button>
+            <p class="form-hint error" id="loginError"></p>
+          </form>
+        </div>
+
+        <div class="auth-panel hidden" id="signupPanel">
+          <h2>Sign Up (demo)</h2>
+          <p class="modal-subtitle">This is a visual demo; login is fixed to the admin credentials.</p>
+          <form id="signupForm">
+            <div class="input-group full">
+              <label for="signupName">Full name</label>
+              <input type="text" id="signupName" placeholder="Your name" />
+            </div>
+            <div class="input-group full">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" placeholder="you@example.com" />
+            </div>
+            <div class="input-group full">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" placeholder="Create a password" />
+            </div>
+            <button type="submit" class="btn-secondary full-width">Create account (UI only)</button>
+            <p class="form-hint" id="signupStatus"></p>
+          </form>
+        </div>
+
+        <div class="auth-panel hidden" id="profilePanel">
+          <h2>Your Profile</h2>
+          <div class="profile-card">
+            <img
+              src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400"
+              alt="Admin profile"
+              class="profile-avatar-large"
+            />
+            <div>
+              <p class="profile-name">Admin User</p>
+              <p class="profile-email">admin@gmail.com</p>
+              <p class="profile-tag">Super Admin · Demo account</p>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <p><strong>Preferred locations:</strong> Bengaluru, Pune, Remote</p>
+            <p><strong>Skills:</strong> JavaScript, React, Node.js, UI/UX</p>
+          </div>
+          <button id="logoutBtn" class="btn-outline full-width">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Job Application Feedback Modal (shared across pages) -->
+  <div class="modal-backdrop" id="applyFeedbackBackdrop" aria-hidden="true">
+    <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="applyFeedbackTitle">
+      <button class="modal-close" id="applyFeedbackClose" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h2 id="applyFeedbackTitle">Application submitted</h2>
+        <p class="modal-subtitle">Thank you for applying. How was your experience?</p>
+        <form id="applyFeedbackForm">
+          <input type="hidden" id="appliedJobId" />
+          <p id="appliedJobLabel" class="form-hint"></p>
+          <div class="input-group full">
+            <label for="applyFeedbackText">Feedback</label>
+            <textarea id="applyFeedbackText" rows="3" placeholder="Share your thoughts about the application flow."></textarea>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="applyFeedbackRating">Rating</label>
+              <select id="applyFeedbackRating">
+                <option value="">Select rating</option>
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="1">★☆☆☆☆</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">Submit</button>
+          </div>
+          <p class="form-hint" id="applyFeedbackStatus"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
